@@ -16,8 +16,13 @@ if (-not (Test-Path ".git")) {
   git init -b $Branch
 }
 
-$existingRemote = git remote get-url origin 2>$null
-if ($LASTEXITCODE -eq 0 -and $existingRemote) {
+try {
+  $existingRemote = git remote get-url origin 2>$null
+} catch {
+  $existingRemote = ""
+}
+
+if ($existingRemote) {
   git remote set-url origin $RemoteUrl
 } else {
   git remote add origin $RemoteUrl

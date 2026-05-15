@@ -14,8 +14,13 @@ if (-not (Test-Path ".git")) {
   throw "This directory is not a Git repository. Run scripts/setup-github-remote.ps1 first."
 }
 
-$remote = git remote get-url origin 2>$null
-if ($LASTEXITCODE -ne 0 -or -not $remote) {
+try {
+  $remote = git remote get-url origin 2>$null
+} catch {
+  $remote = ""
+}
+
+if (-not $remote) {
   throw "Git remote 'origin' is not configured. Run scripts/setup-github-remote.ps1 -RemoteUrl <url> first."
 }
 
