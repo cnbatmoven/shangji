@@ -1,0 +1,2 @@
+title,source_url,announcement_type,procurement_method,buyer_name,agency_name,region_name,industry_tags,keywords,budget_amount,currency,publish_time,bid_deadline,status,raw_content,normalized_text,attachment_urls,attachment_names,attachment_types
+某品牌年度整合营销服务项目,http://example.com/opportunities/001,RFP,公开征集,某消费品集团,,上海市,"广告营销;品牌传播","年度服务;整合营销;创意代理",1200000,CNY,2026-05-09 10:00,2026-05-20 18:00,报名中,某品牌年度整合营销服务项目，服务内容包括品牌策略、创意设计、媒介传播和活动执行。,,http://example.com/files/rfp.pdf,RFP文件.pdf,pdf

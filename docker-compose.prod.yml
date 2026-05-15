@@ -1,0 +1,47 @@
+services:
+  postgres:
+    security_opt:
+      - no-new-privileges:true
+    ports: !reset []
+
+  redis:
+    security_opt:
+      - no-new-privileges:true
+    ports: !reset []
+
+  opensearch:
+    security_opt:
+      - no-new-privileges:true
+    ports: !reset []
+
+  minio:
+    security_opt:
+      - no-new-privileges:true
+    ports: !reset []
+
+  backend:
+    security_opt:
+      - no-new-privileges:true
+    ports: !reset []
+    environment:
+      API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false}
+      SECURITY_AUTH_ENABLED: ${SECURITY_AUTH_ENABLED:-true}
+      SOURCE_RENDER_BROWSER_ENABLED: ${SOURCE_RENDER_BROWSER_ENABLED:-false}
+
+  job-worker:
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      SOURCE_RENDER_BROWSER_ENABLED: ${SOURCE_RENDER_BROWSER_ENABLED:-false}
+
+  scheduler-worker:
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      SOURCE_RENDER_BROWSER_ENABLED: ${SOURCE_RENDER_BROWSER_ENABLED:-false}
+
+  frontend:
+    security_opt:
+      - no-new-privileges:true
+    ports: !override
+      - "${FRONTEND_PORT:-80}:80"

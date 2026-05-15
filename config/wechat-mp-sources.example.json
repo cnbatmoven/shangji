@@ -1,0 +1,33 @@
+{
+  "api_base_url": "http://127.0.0.1:8020/api/v1",
+  "default_since_days": 2,
+  "accounts": [
+    {
+      "name": "投标信息微信公众号",
+      "wechat_id": "gh_example_1",
+      "base_url": "https://mp.weixin.qq.com/",
+      "region": "全国",
+      "industry": "招投标",
+      "owner": "数据运营",
+      "auth_basis": "公众号运营方授权；通过微信公众平台发布能力接口同步",
+      "sync_mode": "wechat_freepublish_api",
+      "app_id_env": "WECHAT_MP_1_APP_ID",
+      "app_secret_env": "WECHAT_MP_1_APP_SECRET",
+      "limit": 200,
+      "since_days": 0
+    },
+    {
+      "name": "示例公众号链接清单",
+      "wechat_id": "gh_example_2",
+      "base_url": "https://mp.weixin.qq.com/",
+      "region": "全国",
+      "industry": "招投标",
+      "owner": "数据运营",
+      "auth_basis": "内部订阅授权；仅同步已提供的文章链接清单",
+      "sync_mode": "article_csv",
+      "article_csv": "docs/templates/wechat-mp-articles-template.csv",
+      "fetch_article_html": true,
+      "since_days": 7
+    }
+  ]
+}

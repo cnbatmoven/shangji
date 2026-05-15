@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      args:
+        PYTHON_IMAGE: ${LOCAL_BACKEND_PYTHON_IMAGE:-shangji-backend:latest}
+
+  job-worker:
+    build:
+      args:
+        PYTHON_IMAGE: ${LOCAL_BACKEND_PYTHON_IMAGE:-shangji-backend:latest}
+
+  scheduler-worker:
+    build:
+      args:
+        PYTHON_IMAGE: ${LOCAL_BACKEND_PYTHON_IMAGE:-shangji-backend:latest}
+
+  collector:
+    build:
+      args:
+        PYTHON_IMAGE: ${LOCAL_COLLECTOR_PYTHON_IMAGE:-shangji-collector:latest}
+
+  frontend:
+    build:
+      args:
+        NODE_IMAGE: ${LOCAL_NODE_IMAGE:-node:22-bookworm-slim}
+        NGINX_IMAGE: ${LOCAL_NGINX_IMAGE:-shangji-frontend:latest}
